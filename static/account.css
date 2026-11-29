@@ -272,3 +272,6 @@ html[data-theme="dark"] .acc-filters select option { background: #2a1a33; color:
 html[data-theme="light"] .acc-filters select { color-scheme: light; }
 html[data-theme="light"] .acc-filters select option { background: #fbf6fc; color: #291a35; }
 .acc-filters select option:checked { background: #744796; color: #ffffff; }
+
+/* Minha conta: o painel ocupa a largura toda da tela, ficando só as margens laterais. */
+.page-account:not(.page-settings) .acc-page { width: 100%; max-width: none; }
