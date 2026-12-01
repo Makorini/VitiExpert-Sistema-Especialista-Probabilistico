@@ -40,9 +40,14 @@
     return title;
   };
 
+  // Número de cada pergunta, na mesma ordem da tela (1 a 28), para achar rápido no formulário.
+  const questionNumber = {};
+  form.querySelectorAll('.tcc-question input[value="sim"]').forEach((input, i) => { questionNumber[input.name] = i + 1; });
+  const withNumber = (id, text) => (questionNumber[id] ? questionNumber[id] + '. ' : '') + text;
+
   const formatCondition = condition => {
     const answer = condition.value === 'sim' ? tr('yes','Sim') : tr('no','Não');
-    return condition.description + ' — ' + answer;
+    return withNumber(condition.id, condition.description) + ' — ' + answer;
   };
 
   const showResult = data => {
@@ -94,7 +99,7 @@
       const div=make('section','tcc-suggestions');
       div.append(make('h3','',tr('suggestions','Perguntas que podem completar uma regra')));
       const ul=make('ul','');
-      data.suggested_questions.forEach(s => ul.append(make('li','',s.text)));
+      data.suggested_questions.forEach(s => ul.append(make('li','',withNumber(s.id, s.text))));
       div.append(ul);output.append(div);
     }
     // Histórico: confirma o salvamento ou convida a entrar na conta.

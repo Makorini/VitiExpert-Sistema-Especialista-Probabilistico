@@ -225,3 +225,10 @@ html[data-theme="light"] .page-expert .tcc-saved-note, html[data-theme="light"] 
 .tcc-disease-link:hover .tcc-disease-hint { background:rgba(150,190,100,.18); }
 html[data-theme="light"] .page-expert .tcc-disease-link:hover > span:first-child { color:#3d7930; }
 html[data-theme="light"] .page-expert .tcc-disease-hint { color:#3d7930; border-color:rgba(61,121,48,.5); }
+
+/* Perguntas numeradas de 1 a 28, na ordem da tela (o mesmo número aparece no resultado e nas sugestões). */
+#tcc-diagnose-form { counter-reset: pergunta; }
+.tcc-question { counter-increment: pergunta; }
+.tcc-question > p { display: flex; align-items: baseline; gap: 9px; }
+.tcc-question > p::before { content: counter(pergunta); flex: 0 0 auto; min-width: 26px; padding: 2px 7px; border-radius: 99px; background: rgba(169,212,120,.18); color: #c9eb9c; font: 800 12px/1.4 var(--body-font,Arial),sans-serif; text-align: center; }
+html[data-theme="light"] .page-expert .tcc-question > p::before { background: #e3efd6; color: #2f5420; }
